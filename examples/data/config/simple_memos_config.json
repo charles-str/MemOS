@@ -3,7 +3,7 @@
   "chat_model": {
     "backend": "huggingface",
     "config": {
-      "model_name_or_path": "Qwen/Qwen3-1.7B",
+      "model_name_or_path": "/mnt/GeneralModel/share/model/Qwen/Qwen3-1.7B",
       "temperature": 0.1,
       "remove_think_prefix": true,
       "max_tokens": 4096
@@ -15,7 +15,7 @@
       "llm": {
         "backend": "ollama",
         "config": {
-          "model_name_or_path": "qwen3:0.6b",
+          "model_name_or_path": "/mnt/GeneralModel/share/model/Qwen/Qwen3-0.6B-GGUF",
           "temperature": 0.0,
           "remove_think_prefix": true,
           "max_tokens": 8192
@@ -24,7 +24,7 @@
       "embedder": {
         "backend": "ollama",
         "config": {
-          "model_name_or_path": "nomic-embed-text:latest"
+          "model_name_or_path": "/mnt/GeneralModel/share/model/nomic-ai/nomic-embed-text-v1.5-GGUF"
         }
       },
       "chunker": {

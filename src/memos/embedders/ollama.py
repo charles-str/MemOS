@@ -68,7 +68,8 @@ class OllamaEmbedder(BaseEmbedder):
             List of embeddings, each represented as a list of floats.
         """
         response = self.client.embed(
-            model=self.config.model_name_or_path,
+            model="nomic-embed",
             input=texts,
         )
+        print(response.embeddings)
         return response.embeddings

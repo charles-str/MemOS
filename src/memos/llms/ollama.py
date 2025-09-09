@@ -19,11 +19,12 @@ class OllamaLLM(BaseLLM):
     def __init__(self, config: OllamaLLMConfig):
         self.config = config
         self.api_base = config.api_base
+        print(self.config.model_name_or_path)
 
         # Default model if not specified
         if not self.config.model_name_or_path:
             self.config.model_name_or_path = "llama3.1:latest"
-
+          
         # Initialize ollama client
         self.client = Client(host=self.api_base)
 

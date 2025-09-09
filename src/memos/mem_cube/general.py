@@ -28,16 +28,18 @@ class GeneralMemCube(BaseMemCube):
             if config.text_mem.backend != "uninitialized"
             else None
         )
-        self._act_mem: BaseActMemory | None = (
-            MemoryFactory.from_config(config.act_mem)
-            if config.act_mem.backend != "uninitialized"
-            else None
-        )
-        self._para_mem: BaseParaMemory | None = (
-            MemoryFactory.from_config(config.para_mem)
-            if config.para_mem.backend != "uninitialized"
-            else None
-        )
+        self._act_mem =None
+        self._para_mem=None
+        # self._act_mem: BaseActMemory | None = (
+        #     MemoryFactory.from_config(config.act_mem)
+        #     if config.act_mem.backend != "uninitialized"
+        #     else None
+        # )
+        # self._para_mem: BaseParaMemory | None = (
+        #     MemoryFactory.from_config(config.para_mem)
+        #     if config.para_mem.backend != "uninitialized"
+        #     else None
+        # )
 
     def load(
         self, dir: str, memory_types: list[Literal["text_mem", "act_mem", "para_mem"]] | None = None

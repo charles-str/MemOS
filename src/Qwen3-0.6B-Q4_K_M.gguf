@@ -1,0 +1,2 @@
+FROM /mnt/GeneralModel/share/model/Qwen/Qwen3-0.6B-GGUF
+

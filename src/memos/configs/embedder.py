@@ -18,6 +18,10 @@ class OllamaEmbedderConfig(BaseEmbedderConfig):
     api_base: str = Field(default="http://localhost:11434", description="Base URL for Ollama API")
 
 
+class VllmEmbedderConfig(BaseEmbedderConfig):
+    api_base: str = Field(default="http://10.210.6.10:7232/v1", description="Base URL for vllm API")
+
+
 class ArkEmbedderConfig(BaseEmbedderConfig):
     api_key: str = Field(..., description="Ark API key")
     api_base: str = Field(
@@ -63,6 +67,7 @@ class EmbedderConfigFactory(BaseConfig):
         "sentence_transformer": SenTranEmbedderConfig,
         "ark": ArkEmbedderConfig,
         "universal_api": UniversalAPIEmbedderConfig,
+        "vllm": VllmEmbedderConfig,
     }
 
     @field_validator("backend")

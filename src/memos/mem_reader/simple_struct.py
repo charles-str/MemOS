@@ -126,6 +126,8 @@ class SimpleStructMemReader(BaseMemReader, ABC):
             processing_func = self._process_doc_data
         else:
             processing_func = self._process_doc_data
+        print(1111)
+        print(scene_data_info)
 
         # Process Q&A pairs concurrently
         with concurrent.futures.ThreadPoolExecutor() as executor:

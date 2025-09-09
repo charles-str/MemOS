@@ -7,12 +7,12 @@ from typing import Any
 from tenacity import retry, retry_if_exception_type, stop_after_attempt
 
 from memos.configs.memory import GeneralTextMemoryConfig
-from memos.embedders.factory import ArkEmbedder, EmbedderFactory, OllamaEmbedder
+from memos.embedders.factory import ArkEmbedder, EmbedderFactory, OllamaEmbedder,VLLMEmbedder
 from memos.llms.factory import AzureLLM, LLMFactory, OllamaLLM, OpenAILLM
 from memos.log import get_logger
 from memos.memories.textual.base import BaseTextMemory
 from memos.memories.textual.item import TextualMemoryItem
-from memos.templates.mem_reader_prompts import SIMPLE_STRUCT_MEM_READER_PROMPT
+from memos.templates.mem_reader_prompts import SIMPLE_STRUCT_MEM_READER_PROMPT,SIMPLE_STRUCT_MEM_READER_PROMPT_CHINESE
 from memos.types import MessageList
 from memos.vec_dbs.factory import QdrantVecDB, VecDBFactory
 from memos.vec_dbs.item import VecDBItem
@@ -31,7 +31,7 @@ class GeneralTextMemory(BaseTextMemory):
             config.extractor_llm
         )
         self.vector_db: QdrantVecDB = VecDBFactory.from_config(config.vector_db)
-        self.embedder: OllamaEmbedder | ArkEmbedder = EmbedderFactory.from_config(config.embedder)
+        self.embedder: OllamaEmbedder | ArkEmbedder | VLLMEmbedder = EmbedderFactory.from_config(config.embedder)
 
     @retry(
         stop=stop_after_attempt(3),
@@ -54,9 +54,11 @@ class GeneralTextMemory(BaseTextMemory):
             [message["role"] + ":" + message["content"] for message in messages]
         )
 
-        prompt = SIMPLE_STRUCT_MEM_READER_PROMPT.replace("${conversation}", str_messages)
+        prompt = SIMPLE_STRUCT_MEM_READER_PROMPT_CHINESE.replace("${conversation}", str_messages)
+       
         messages = [{"role": "user", "content": prompt}]
         response_text = self.extractor_llm.generate(messages)
+        print(str_messages)
         response_json = self.parse_json_result(response_text)
 
         extracted_memories = [
@@ -71,7 +73,7 @@ class GeneralTextMemory(BaseTextMemory):
             )
             for memory_dict in response_json["memory list"]
         ]
-
+        print(extracted_memories)
         return extracted_memories
 
     def add(self, memories: list[TextualMemoryItem | dict[str, Any]]) -> None:

@@ -4,6 +4,7 @@ from memos.configs.embedder import EmbedderConfigFactory
 from memos.embedders.ark import ArkEmbedder
 from memos.embedders.base import BaseEmbedder
 from memos.embedders.ollama import OllamaEmbedder
+from memos.embedders.vllm  import VLLMEmbedder
 from memos.embedders.sentence_transformer import SenTranEmbedder
 from memos.embedders.universal_api import UniversalAPIEmbedder
 
@@ -16,6 +17,7 @@ class EmbedderFactory(BaseEmbedder):
         "sentence_transformer": SenTranEmbedder,
         "ark": ArkEmbedder,
         "universal_api": UniversalAPIEmbedder,
+        "vllm": VLLMEmbedder
     }
 
     @classmethod

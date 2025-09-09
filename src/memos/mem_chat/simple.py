@@ -78,8 +78,11 @@ class SimpleMemChat(BaseMemChat):
 
             if self.config.enable_textual_memory:
                 memories = self.mem_cube.text_mem.search(user_input, top_k=self.config.top_k)
+                # print(
+                #     f"🧠 [Memory] Searched memories:\n{self._str_memories(memories, mode='concise')}\n"
+                # )
                 print(
-                    f"🧠 [Memory] Searched memories:\n{self._str_memories(memories, mode='concise')}\n"
+                    f"🧠 [Memory] 查找记忆:\n{self._str_memories(memories, mode='concise')}\n"
                 )
                 system_prompt = self._build_system_prompt(memories)
             else:
@@ -139,17 +142,25 @@ class SimpleMemChat(BaseMemChat):
 
     def _build_system_prompt(self, memories: list | None = None) -> str:
         """Build system prompt with optional memories context."""
+        # base_prompt = (
+        #     "You are a knowledgeable and helpful AI assistant. "
+        #     "You have access to conversation memories that help you provide more personalized responses. "
+        #     "Use the memories to understand the user's context, preferences, and past interactions. "
+        #     "If memories are provided, reference them naturally when relevant, but don't explicitly mention having memories."
+        # )
         base_prompt = (
-            "You are a knowledgeable and helpful AI assistant. "
-            "You have access to conversation memories that help you provide more personalized responses. "
-            "Use the memories to understand the user's context, preferences, and past interactions. "
-            "If memories are provided, reference them naturally when relevant, but don't explicitly mention having memories."
+            "你是一位知识渊博且乐于助人的 AI 助手。" 
+            "你可以访问对话记忆，这能帮助你提供更个性化的回复。"  
+            "利用这些记忆来理解用户的上下文、偏好和过去的互动。"  
+            "如果提供了记忆，在相关时请自然地引用，但不要明确提及自己拥有记忆。"
         )
+        
 
         if memories:
             memory_context = "\n\n## Memories:\n"
             for i, memory in enumerate(memories, 1):
-                memory_context += f"{i}. ({memory.metadata.memory_time}) {memory.memory}\n"
+                # memory_context += f"{i}. ({memory.metadata.memory_time}) {memory.memory}\n"
+                memory_context += f"{i}.  {memory.memory}\n"
             return base_prompt + memory_context
 
         return base_prompt

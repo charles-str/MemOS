@@ -9,33 +9,37 @@
       "cube_id": "Ki-Seki/mem_cube_2",
       "memory_filename": "textual_memory.json",
       "extractor_llm": {
-        "backend": "huggingface",
+        "backend": "qwen",
         "config": {
-          "model_name_or_path": "Qwen/Qwen3-1.7B",
-          "temperature": 0.8,
+          "model_name_or_path": "/mnt/GeneralModel/share/model/Qwen/Qwen3-8B",
+          "temperature": 0.1,
           "max_tokens": 1024,
           "top_p": 0.9,
           "top_k": 50,
-          "add_generation_prompt": true,
-          "remove_think_prefix": false
+          "remove_think_prefix": false,
+          "api_key": "sk-tes1t",
+          "api_base": "http://10.210.6.10:7832/v1"
         }
       },
+  
       "vector_db": {
         "backend": "qdrant",
         "config": {
           "collection_name": "Ki-Seki/mem_cube_2",
-          "vector_dimension": 768,
+          "vector_dimension": 1024,
           "distance_metric": "cosine"
         }
       },
       "embedder": {
-        "backend": "ollama",
+        "backend": "vllm",
         "config": {
-          "model_name_or_path": "nomic-embed-text:latest",
+          "model_name_or_path": "/mnt/GeneralModel/share/model/Qwen/Qwen3-Embedding-0.6B",
           "embedding_dims": null,
-          "api_base": "http://localhost:11434"
+          "api_base": "http://10.210.6.10:7232/v1"
         }
       }
+   
+
     }
   },
   "act_mem": {
@@ -45,12 +49,11 @@
       "extractor_llm": {
         "backend": "huggingface",
         "config": {
-          "model_name_or_path": "Qwen/Qwen3-1.7B",
+          "model_name_or_path": "/mnt/GeneralModel/share/model/Qwen/Qwen3-8B",
           "temperature": 0.8,
           "max_tokens": 1024,
           "top_p": 0.9,
           "top_k": 50,
-          "add_generation_prompt": true,
           "remove_think_prefix": false
         }
       }
@@ -63,13 +66,13 @@
       "extractor_llm": {
         "backend": "huggingface",
         "config": {
-          "model_name_or_path": "Qwen/Qwen3-1.7B",
+          "model_name_or_path": "/mnt/GeneralModel/share/model/Qwen/Qwen3-8B",
           "temperature": 0.8,
           "max_tokens": 1024,
           "top_p": 0.9,
           "top_k": 50,
-          "add_generation_prompt": true,
           "remove_think_prefix": false
+          
         }
       }
     }
